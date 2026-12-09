@@ -4,12 +4,14 @@ import type { Fighter } from '@/types/fighter.types';
 
 import { createElement } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, renderHook } from '@testing-library/react';
+import { act, render, renderHook } from '@testing-library/react';
 
 import { LanguageProvider } from '@/i18n';
 import { useWatchHistory } from '@/store/watchHistory/useWatchHistory';
 import { markWatched } from '@/store/watchHistory/watchHistory';
+import scrollToMainEvent from '@/utils/scrollToMainEvent';
 import { useMainVideoQueue } from './useMainVideoQueue';
+import type { UseMainVideoQueueResult } from './useMainVideoQueue.types';
 
 vi.mock('@/utils/scrollToMainEvent', () => ({ default: vi.fn() }));
 
@@ -50,6 +52,32 @@ const renderQueue = (initialEvents: MainEvent[]) =>
 
 const heroId = (result: { current: ReturnType<typeof useMainVideoQueue> }) =>
   result.current.mainVideo?._id;
+
+const renderQueueUnderHero = (initialEvents: MainEvent[]) => {
+  let latest: UseMainVideoQueueResult | undefined;
+  const QueueUnderHero = () => {
+    latest = useMainVideoQueue(initialEvents, useWatchHistory());
+    return createElement('section', {
+      id: 'target-scroll',
+      'data-fight-id': latest.mainVideo?._id,
+    });
+  };
+  render(createElement(QueueUnderHero), { wrapper });
+  return {
+    pickFighter: (fighterId: string) =>
+      act(() => latest?.fetchVideoByFighter(makeFighter(fighterId))),
+    selectVideo: (video: MainEvent) => act(() => latest?.onVideoSelect(video)),
+    remainingFor: (fighterId: string) => latest?.remainingByFighter[fighterId] ?? 0,
+  };
+};
+
+const heroFightIdAtEachScroll = () => {
+  const fightIds: (string | undefined)[] = [];
+  vi.mocked(scrollToMainEvent).mockImplementation(() => {
+    fightIds.push(document.getElementById('target-scroll')?.dataset.fightId);
+  });
+  return fightIds;
+};
 
 const POOL = [makeEvent('a'), makeEvent('b'), makeEvent('c'), makeEvent('d')];
 
@@ -138,6 +166,31 @@ describe('useMainVideoQueue', () => {
     act(() => result.current.fetchVideoByFighter(makeFighter('f1')));
 
     expect(heroId(result)).toBe('c');
+  });
+
+  it("scrolls once the hero shows a fighter's last remaining fight", () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    const scrolls = heroFightIdAtEachScroll();
+    const queue = renderQueueUnderHero([makeEvent('a', 'f5', 'f6'), makeEvent('b', 'f1', 'f2')]);
+
+    expect(scrolls).toEqual([]);
+    expect(queue.remainingFor('f1')).toBe(1);
+
+    queue.pickFighter('f1');
+
+    expect(scrolls).toEqual(['b']);
+    expect(queue.remainingFor('f1')).toBe(0);
+  });
+
+  it('scrolls on every historic fight selection, even of the fight already in the hero', () => {
+    const scrolls = heroFightIdAtEachScroll();
+    const historic = makeEvent('historic');
+    const queue = renderQueueUnderHero(POOL);
+
+    queue.selectVideo(historic);
+    queue.selectVideo(historic);
+
+    expect(scrolls).toEqual(['historic', 'historic']);
   });
 
   it('keeps the hero when the same fights arrive in another order and rebuilds on a new set', () => {

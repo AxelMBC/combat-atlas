@@ -8,7 +8,7 @@ Make `FighterCard` and `FightCard` fully operable by keyboard — focusable, act
 
 ### Requirement: Cards are keyboard-operable
 
-`FighterCard` and `FightCard` SHALL be reachable by Tab, activatable with Enter and Space, expose `role="button"`, and show a visible focus indicator. A disabled fighter card (no remaining fights) SHALL NOT be focusable or activatable.
+`FighterCard` and `FightCard` SHALL be reachable by Tab, activatable with Enter and Space, expose `role="button"`, and show a visible focus indicator. A disabled fighter card (no remaining fights) SHALL NOT be focusable or activatable. Activating a card by click, Enter or Space SHALL scroll the page to the player, including when that activation leaves the card disabled.
 
 #### Scenario: Activate a fight card by keyboard
 
@@ -18,7 +18,12 @@ Make `FighterCard` and `FightCard` fully operable by keyboard — focusable, act
 #### Scenario: Activate a fighter card by keyboard
 
 - **WHEN** a user tabs to an enabled fighter card and presses Enter or Space
-- **THEN** a fight for that fighter is selected, identically to clicking
+- **THEN** a fight for that fighter is selected and the page scrolls to the player, identically to clicking
+
+#### Scenario: Pick a fighter's last remaining fight
+
+- **WHEN** a user clicks a fighter card showing "1 pelea" / "1 fight", or presses Enter or Space on it
+- **THEN** that fight loads in the hero, the page scrolls to the player, and the card then shows the exhausted state
 
 #### Scenario: Disabled fighter card is skipped
 

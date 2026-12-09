@@ -4,6 +4,7 @@ import type { TranslationKey } from '@/i18n';
 import type { UseMainVideoQueueResult } from './useMainVideoQueue.types';
 
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { flushSync } from 'react-dom';
 import pickRandomEvent from '@/utils/pickRandomEvent';
 import scrollToMainEvent from '@/utils/scrollToMainEvent';
 import { useTranslation } from '@/i18n';
@@ -43,30 +44,37 @@ export const useMainVideoQueue = (
     [initialEvents, watched, heroId],
   );
 
-  const showInHero = useCallback((event: MainEvent, scroll: boolean) => {
+  const showInHero = useCallback((event: MainEvent) => {
     setMainEvent(event);
     setShownIds((previous) => new Set(previous).add(event._id));
-    if (scroll) scrollToMainEvent();
     setErrorKey(null);
     setLoading(false);
   }, []);
 
+  const showInHeroAndScroll = useCallback(
+    (event: MainEvent) => {
+      flushSync(() => showInHero(event));
+      scrollToMainEvent();
+    },
+    [showInHero],
+  );
+
   const fetchNextVideo = useCallback((): void => {
     const next = pickPreferringUnshown(candidates, shownIds);
-    if (next) showInHero(next, true);
-  }, [candidates, shownIds, showInHero]);
+    if (next) showInHeroAndScroll(next);
+  }, [candidates, shownIds, showInHeroAndScroll]);
 
   const fetchVideoByFighter = useCallback(
     (fighter: Fighter) => {
       const next = pickPreferringUnshown(candidates.filter(involvesFighter(fighter._id)), shownIds);
       if (next) {
-        showInHero(next, true);
+        showInHeroAndScroll(next);
         return;
       }
       setErrorKey('error.noFighterEvent');
       setMainEvent(null);
     },
-    [candidates, shownIds, showInHero],
+    [candidates, shownIds, showInHeroAndScroll],
   );
 
   const startOver = useCallback((): void => {
@@ -75,12 +83,14 @@ export const useMainVideoQueue = (
     if (others.length === 0) return;
     const next = pickRandomEvent(others).randomEvent;
     setShownIds(new Set());
-    showInHero(next, true);
-  }, [poolIds, initialEvents, heroId, showInHero]);
+    showInHeroAndScroll(next);
+  }, [poolIds, initialEvents, heroId, showInHeroAndScroll]);
 
   const onVideoSelect = useCallback((video: MainEvent) => {
-    setMainEvent(video);
-    setErrorKey(null);
+    flushSync(() => {
+      setMainEvent(video);
+      setErrorKey(null);
+    });
     scrollToMainEvent();
   }, []);
 
@@ -112,7 +122,8 @@ export const useMainVideoQueue = (
     const unwatched = initialEvents.filter((event) => !watchedRef.current.has(event._id));
     const first = pickRandomEvent(unwatched.length > 0 ? unwatched : initialEvents).randomEvent;
     setShownIds(new Set());
-    showInHero(first, !isFirstPick);
+    showInHero(first);
+    if (!isFirstPick) scrollToMainEvent();
   }, [initialEvents, showInHero]);
 
   const error = errorKey ? t(errorKey) : null;
