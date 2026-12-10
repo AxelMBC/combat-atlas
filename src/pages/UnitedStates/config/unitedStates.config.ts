@@ -4,8 +4,8 @@ export const unitedStatesConfig: CountryPageConfig = {
   countryNameKey: 'country.unitedStates.name',
   topFightersTitleKey: 'country.unitedStates.topFightersTitle',
   colorPalette: {
-    primary: '#bf0a30',
-    primaryDark: '#7a0414',
+    primary: '#9333ea',
+    primaryDark: '#6b21a8',
     secondary: '#002868',
     white: '#f2f2f2',
     textPrimary: '#0a0a0a',

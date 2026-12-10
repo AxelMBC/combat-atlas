@@ -30,7 +30,7 @@ Activating a country link with a plain primary click or Enter, or tapping the li
 
 #### Scenario: Click enters through the walkout
 - **WHEN** the user clicks the Thailand link with the primary mouse button and no modifier key
-- **THEN** an amber wipe with "TAILANDIA" sweeps across the screen and the app is on `/thailand` within 400 ms of the click, with no intermediate popup or second click
+- **THEN** a blue wipe with "TAILANDIA" sweeps across the screen and the app is on `/thailand` within 400 ms of the click, with no intermediate popup or second click
 
 #### Scenario: First tap selects on touch
 - **WHEN** Mexico is selected and the user taps the United States row on a touch screen
@@ -38,7 +38,7 @@ Activating a country link with a plain primary click or Enter, or tapping the li
 
 #### Scenario: Tap on the selected country enters
 - **WHEN** the United States is selected and the user taps its row on a touch screen
-- **THEN** the walkout plays in blue and the app navigates to `/united-states`
+- **THEN** the walkout plays in purple and the app navigates to `/united-states`
 
 #### Scenario: Modifier and middle clicks keep browser behavior
 - **WHEN** the user ctrl-, cmd-, shift- or middle-clicks a country link
@@ -69,7 +69,7 @@ The globe SHALL turn to face the selected country.
 
 #### Scenario: Hover selects
 - **WHEN** Mexico is selected and the user hovers the Thailand row
-- **THEN** Thailand's name turns to the full-contrast ink and its number to amber, Mexico's name returns to the muted ink, the caption's coordinates read "15.0° N · 101.0° E", and the globe turns to Thailand
+- **THEN** Thailand's name turns to the full-contrast ink and its number to blue, Mexico's name returns to the muted ink, the caption's coordinates read "15.0° N · 101.0° E", and the globe turns to Thailand
 
 #### Scenario: Focus selects
 - **WHEN** the user tabs onto the United States link
@@ -267,9 +267,9 @@ The landing SHALL set text smaller than 20 px in the body font and the headline 
 - **WHEN** the landing renders
 - **THEN** the discipline lines, the enter cue, the fighter caption, the coordinates and the site credit are set in the body font
 
-#### Scenario: Blue accent
-- **WHEN** the United States, whose accent is blue, is selected
-- **THEN** its discipline line, its enter cue and the spin control's label, at rest and on hover, are drawn in the theme's ink, and blue appears only on the bout number, the globe, the glow and the portrait
+#### Scenario: Purple accent
+- **WHEN** the United States, whose accent is purple, is selected
+- **THEN** its discipline line, its enter cue and the spin control's label, at rest and on hover, are drawn in the theme's ink, and purple appears only on the bout number, the globe, the glow and the portrait
 
 #### Scenario: Name contrast
 - **WHEN** the landing renders in dark or in light mode

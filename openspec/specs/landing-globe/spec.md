@@ -11,7 +11,7 @@ The landing SHALL draw an orthographic globe whose land is a field of dots. Dot 
 
 #### Scenario: Registered countries light up
 - **WHEN** Mexico is selected and the globe faces the Americas
-- **THEN** Mexico's land is drawn in red dots that are larger and brighter, the United States' land in blue dots, and the rest of the land in ink-colored dots
+- **THEN** Mexico's land is drawn in red dots that are larger and brighter, the United States' land in purple dots, and the rest of the land in ink-colored dots
 
 #### Scenario: Halftone shading
 - **WHEN** the globe is at rest
