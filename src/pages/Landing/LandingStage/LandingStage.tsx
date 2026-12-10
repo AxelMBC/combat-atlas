@@ -15,7 +15,7 @@ const PHONE_STAGE_PADDING = '0.75rem';
 const PHONE_GLOBE_MIN_SIZE = '180px';
 const GLOBE_SIZE = {
   xs: `min(88cqw, 100cqh - ${PHONE_CAPTION_HEIGHT} - ${PHONE_CAPTION_GAP})`,
-  md: 'min(46vw, 82svh)',
+  md: 'min(88cqw, 82svh)',
 };
 const PHONE_STAGE_MIN_HEIGHT = `calc(${PHONE_GLOBE_MIN_SIZE} + ${PHONE_CAPTION_HEIGHT} + ${PHONE_CAPTION_GAP} + 2 * ${PHONE_STAGE_PADDING})`;
 
@@ -41,7 +41,7 @@ const LandingStage = ({ entries, selectedEntry, children }: LandingStageProps) =
         gridTemplateRows: { xs: `auto minmax(${PHONE_CAPTION_HEIGHT}, auto)`, md: 'none' },
         alignContent: { xs: 'center', md: 'normal' },
         rowGap: { xs: PHONE_CAPTION_GAP, md: 0 },
-        containerType: { xs: 'size', md: 'normal' },
+        containerType: { xs: 'size', md: 'inline-size' },
         minHeight: { xs: PHONE_STAGE_MIN_HEIGHT, md: '100dvh' },
         py: { xs: PHONE_STAGE_PADDING, md: 0 },
       }}

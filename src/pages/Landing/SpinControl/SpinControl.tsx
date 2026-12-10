@@ -23,13 +23,13 @@ const SpinControl = ({ accentColor, isDisabled, onSpin }: SpinControlProps) => {
       disabled={isDisabled}
       sx={{
         alignSelf: 'flex-start',
-        minHeight: 52,
-        px: 3,
+        minHeight: 44,
+        px: 2.5,
         border: '1px solid',
         borderColor: alpha(surfaces.textPrimary, OUTLINE_OPACITY),
         color: surfaces.textPrimary,
         fontFamily: HEADLINE_FONT,
-        fontSize: '1.25rem',
+        fontSize: '1rem',
         letterSpacing: '0.1em',
         textTransform: 'uppercase',
         transition: 'color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease',
@@ -41,7 +41,7 @@ const SpinControl = ({ accentColor, isDisabled, onSpin }: SpinControlProps) => {
         '&.Mui-disabled': { color: surfaces.textMuted, borderColor: surfaces.border },
       }}
     >
-      <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 1.5 }}>
+      <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 1 }}>
         <FontAwesomeIcon icon={faEarthAmericas} aria-hidden />
         {t('landing.spin')}
       </Box>

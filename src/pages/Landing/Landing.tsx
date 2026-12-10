@@ -153,7 +153,7 @@ const Landing = () => {
         color: surfaces.textPrimary,
         transition: SURFACE_TRANSITION,
         display: 'grid',
-        gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(420px, 44%) minmax(0, 1fr)' },
+        gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(400px, 28%) minmax(0, 1fr)' },
         gridTemplateRows: { xs: 'auto 1fr auto', md: 'auto 1fr' },
         gridTemplateAreas: {
           xs: '"masthead" "stage" "bill"',
@@ -167,7 +167,7 @@ const Landing = () => {
           gridArea: 'masthead',
           position: 'relative',
           zIndex: 1,
-          px: { xs: 2.5, sm: 4, md: 6 },
+          px: { xs: 2.5, sm: 4 },
           pt: { xs: 2.25, md: 6 },
         }}
       >
@@ -220,7 +220,7 @@ const Landing = () => {
           flexDirection: 'column',
           justifyContent: { md: 'center' },
           gap: { xs: 1.5, md: 4 },
-          px: { xs: 2.5, sm: 4, md: 6 },
+          px: { xs: 2.5, sm: 4 },
           pb: { xs: 2, md: 6 },
         }}
       >

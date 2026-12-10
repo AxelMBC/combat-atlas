@@ -17,7 +17,7 @@ const ENTRANCE_DURATION_S = 0.7;
 const ENTRANCE_BASE_DELAY_S = 0.1;
 const ENTRANCE_STAGGER_S = 0.08;
 const ENTRANCE_SLIDE_PX = -32;
-const NAME_SIZE = 'clamp(2.3rem, min(5.6vw, 9vh), 6.2rem)';
+const NAME_SIZE = 'clamp(1.75rem, min(2.8vw, 7vh), 4rem)';
 const BOUT_NUMBER_SIZE = '1.25rem';
 const BOUT_NUMBER_TRACKING = '0.05em';
 const TWO_DIGITS_WIDTH = `calc(2ch + 2 * ${BOUT_NUMBER_TRACKING})`;
@@ -92,7 +92,7 @@ const BillingRow = ({
           },
           justifyContent: 'start',
           alignItems: 'center',
-          columnGap: { xs: 1.5, md: 2.5 },
+          columnGap: 1.5,
           minHeight: 44,
           py: { xs: 0.25, md: 0.75 },
           color: 'inherit',

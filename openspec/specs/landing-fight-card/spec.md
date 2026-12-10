@@ -165,7 +165,7 @@ Toggling the mode SHALL update every part of the landing, including the globe's 
 - **THEN** it paints in the light palette from the first frame, with no dark flash
 
 ### Requirement: Phone layout keeps the bill within reach
-On viewports narrower than the `md` breakpoint, the landing SHALL place the globe above the bill with the stage caption directly below the globe and clear of it, size the globe to the height that the masthead, the caption and the bill leave free, up to 88% of the viewport width and no smaller than 180 px, and give each country link a touch target at least 44 px tall. On wider viewports the bill SHALL sit beside the globe.
+On viewports narrower than the `md` breakpoint, the landing SHALL place the globe above the bill with the stage caption directly below the globe and clear of it, size the globe to the height that the masthead, the caption and the bill leave free, up to 88% of the viewport width and no smaller than 180 px, and give each country link a touch target at least 44 px tall. On wider viewports the bill SHALL sit beside the globe in a column 28% of the viewport wide, never narrower than 400 px, and the globe's stage SHALL fill the rest of the width.
 
 #### Scenario: Current registry on a phone
 - **WHEN** the landing is opened at 390×844, 390×664 or 375×667
@@ -178,6 +178,14 @@ On viewports narrower than the `md` breakpoint, the landing SHALL place the glob
 #### Scenario: Tall phone
 - **WHEN** the landing is opened at 430×932
 - **THEN** the globe is 88% of the viewport width and the globe with its caption is centered between the masthead and the bill
+
+#### Scenario: Wide desktop viewport
+- **WHEN** the landing is opened at 1920×1080 or 1366×768, in Spanish or in English
+- **THEN** the bill's column is no wider than 30% of the viewport, every country name fits its row, and the globe's stage spans the remaining width
+
+#### Scenario: Narrow desktop with fight counts
+- **WHEN** the landing is opened at 900×700 in English and every row shows a three-digit "to watch" count
+- **THEN** no discipline line runs into the selected row's enter cue
 
 #### Scenario: Short desktop viewport
 - **WHEN** the landing is opened at 1366×600
@@ -249,11 +257,11 @@ The landing SHALL load the country summaries (`GET /countries`) when it mounts, 
 - **THEN** the "Combat Atlas" eyebrow, the globe, all three country links and the spin control are still visible without scrolling
 
 ### Requirement: Landing text stays legible
-The landing SHALL set text smaller than 20 px in the body font and the headline font only at 20 px or larger, give headline-font capitals no more than 0.12 em of letter spacing, exempt only the Combat Atlas wordmark from both rules, and SHALL NOT draw text that carries information in a country's accent color, which is kept for the globe, glow, portrait, walkout and the decorative bout number.
+The landing SHALL set text smaller than 20 px in the body font and the headline font only at 20 px or larger, except the spin control's label, which SHALL be set in the headline font at 16 px or larger; it SHALL give headline-font capitals no more than 0.12 em of letter spacing, exempt only the Combat Atlas wordmark from these rules, and SHALL NOT draw text that carries information in a country's accent color, which is kept for the globe, glow, portrait, walkout and the decorative bout number.
 
 #### Scenario: Spin control label
 - **WHEN** the landing renders at any width
-- **THEN** "Gira el mundo" is set in the headline font at 20 px or larger with at most 0.12 em letter spacing, is not skewed, and its control is at least 44 px tall
+- **THEN** "Gira el mundo" is set in the headline font at 16 px or larger with at most 0.12 em letter spacing, is not skewed, and its control is at least 44 px tall
 
 #### Scenario: Small labels
 - **WHEN** the landing renders
