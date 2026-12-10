@@ -30,7 +30,6 @@ import { useCountryFightCounts } from './useCountryFightCounts';
 import { useCountryTour } from './useCountryTour';
 import { useWalkout } from './useWalkout';
 
-const GLOBE_SIZE = { xs: 'min(88vw, 44svh)', md: 'min(46vw, 82svh)' };
 const SURFACE_TRANSITION = 'background-color 0.2s ease, color 0.2s ease';
 const MOUSE_POINTER = 'mouse';
 
@@ -155,7 +154,7 @@ const Landing = () => {
         transition: SURFACE_TRANSITION,
         display: 'grid',
         gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(420px, 44%) minmax(0, 1fr)' },
-        gridTemplateRows: { xs: 'auto auto auto', md: 'auto 1fr' },
+        gridTemplateRows: { xs: 'auto 1fr auto', md: 'auto 1fr' },
         gridTemplateAreas: {
           xs: '"masthead" "stage" "bill"',
           md: '"masthead stage" "bill stage"',
@@ -198,10 +197,7 @@ const Landing = () => {
       </Box>
 
       <LandingStage entries={countryRegistry} selectedEntry={selectedEntry}>
-        <Box
-          {...pointerZoneHandlers}
-          sx={{ position: 'relative', width: GLOBE_SIZE, height: GLOBE_SIZE }}
-        >
+        <Box {...pointerZoneHandlers} sx={{ position: 'relative', width: '100%', height: '100%' }}>
           <HalftoneGlobe
             countries={countryRegistry}
             selectedIsoCode={selectedEntry.isoCode}
@@ -223,9 +219,9 @@ const Landing = () => {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: { md: 'center' },
-          gap: { xs: 2, md: 4 },
+          gap: { xs: 1.5, md: 4 },
           px: { xs: 2.5, sm: 4, md: 6 },
-          pb: { xs: 2.5, md: 6 },
+          pb: { xs: 2, md: 6 },
         }}
       >
         <Box

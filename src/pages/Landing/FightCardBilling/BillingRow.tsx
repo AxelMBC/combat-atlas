@@ -19,6 +19,8 @@ const ENTRANCE_STAGGER_S = 0.08;
 const ENTRANCE_SLIDE_PX = -32;
 const NAME_SIZE = 'clamp(2.3rem, min(5.6vw, 9vh), 6.2rem)';
 const BOUT_NUMBER_SIZE = '1.25rem';
+const BOUT_NUMBER_TRACKING = '0.05em';
+const TWO_DIGITS_WIDTH = `calc(2ch + 2 * ${BOUT_NUMBER_TRACKING})`;
 const ANTON_CAP_TOP_EM = 0.065;
 const SEPARATOR_OPACITY = 0.5;
 const SELECTION_TRANSITION =
@@ -92,7 +94,7 @@ const BillingRow = ({
           alignItems: 'center',
           columnGap: { xs: 1.5, md: 2.5 },
           minHeight: 44,
-          py: { xs: 0.5, md: 0.75 },
+          py: { xs: 0.25, md: 0.75 },
           color: 'inherit',
           textDecoration: 'none',
           WebkitTapHighlightColor: 'transparent',
@@ -107,7 +109,8 @@ const BillingRow = ({
             fontFamily: HEADLINE_FONT,
             fontSize: BOUT_NUMBER_SIZE,
             lineHeight: 1,
-            letterSpacing: '0.05em',
+            letterSpacing: BOUT_NUMBER_TRACKING,
+            minWidth: TWO_DIGITS_WIDTH,
             color: isSelected ? accentColor : surfaces.textMuted,
             transition: SELECTION_TRANSITION,
           }}

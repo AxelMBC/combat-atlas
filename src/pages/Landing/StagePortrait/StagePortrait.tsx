@@ -93,9 +93,11 @@ const StagePortrait = ({ entries, selectedSlug, coordinates }: StagePortraitProp
 
       <Box
         sx={{
-          position: 'absolute',
-          insetInline: 0,
-          bottom: { xs: 4, md: '5vh' },
+          position: { xs: 'relative', md: 'absolute' },
+          gridRow: { xs: 2, md: 'auto' },
+          alignSelf: { xs: 'start', md: 'auto' },
+          insetInline: { md: 0 },
+          bottom: { md: '5vh' },
           textAlign: 'center',
           fontFamily: BODY_FONT,
           lineHeight: 1.5,

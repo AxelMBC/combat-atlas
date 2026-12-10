@@ -9,6 +9,15 @@ import { formatCoordinates } from '@/pages/Landing/formatCoordinates';
 
 const GLOW_OPACITY = { dark: 0.3, light: 0.18 } as const;
 const GLOW_CROSSFADE = 'opacity 0.4s ease';
+const PHONE_CAPTION_HEIGHT = '2.75rem';
+const PHONE_CAPTION_GAP = '0.5rem';
+const PHONE_STAGE_PADDING = '0.75rem';
+const PHONE_GLOBE_MIN_SIZE = '180px';
+const GLOBE_SIZE = {
+  xs: `min(88cqw, 100cqh - ${PHONE_CAPTION_HEIGHT} - ${PHONE_CAPTION_GAP})`,
+  md: 'min(46vw, 82svh)',
+};
+const PHONE_STAGE_MIN_HEIGHT = `calc(${PHONE_GLOBE_MIN_SIZE} + ${PHONE_CAPTION_HEIGHT} + ${PHONE_CAPTION_GAP} + 2 * ${PHONE_STAGE_PADDING})`;
 
 const LandingStage = ({ entries, selectedEntry, children }: LandingStageProps) => {
   const { t } = useTranslation();
@@ -29,9 +38,12 @@ const LandingStage = ({ entries, selectedEntry, children }: LandingStageProps) =
         position: 'relative',
         display: 'grid',
         placeItems: 'center',
-        minHeight: { md: '100dvh' },
-        pt: { xs: 3.5, md: 0 },
-        pb: { xs: 3, md: 0 },
+        gridTemplateRows: { xs: `auto minmax(${PHONE_CAPTION_HEIGHT}, auto)`, md: 'none' },
+        alignContent: { xs: 'center', md: 'normal' },
+        rowGap: { xs: PHONE_CAPTION_GAP, md: 0 },
+        containerType: { xs: 'size', md: 'normal' },
+        minHeight: { xs: PHONE_STAGE_MIN_HEIGHT, md: '100dvh' },
+        py: { xs: PHONE_STAGE_PADDING, md: 0 },
       }}
     >
       {entries.map(({ slug, accentColor }) => (
@@ -54,7 +66,7 @@ const LandingStage = ({ entries, selectedEntry, children }: LandingStageProps) =
         coordinates={coordinates}
       />
 
-      {children}
+      <Box sx={{ position: 'relative', width: GLOBE_SIZE, height: GLOBE_SIZE }}>{children}</Box>
     </Box>
   );
 };
