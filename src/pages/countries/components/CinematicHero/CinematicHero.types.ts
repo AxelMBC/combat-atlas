@@ -18,6 +18,7 @@ export interface CinematicHeroProps {
 
 export interface UseHeroFullscreenResult {
   isFullscreen: boolean;
+  isInPageFullscreen: boolean;
   toggleFullscreen: () => void;
 }
 

@@ -57,6 +57,7 @@ const isPlayingOrBuffering = (player: YTPlayer) => {
 };
 
 const HOVER_CAPABLE_POINTER = '@media (hover: hover)';
+const PORTRAIT_VIEWPORT = '@media (orientation: portrait)';
 
 const bob = keyframes`
   0%, 100% { transform: translateY(0); }
@@ -126,14 +127,14 @@ const CinematicHero = ({
     }, YOUTUBE_START_CHROME_HIDE_MS);
   }, []);
 
-  const { isFullscreen, toggleFullscreen } = useHeroFullscreen(containerRef);
+  const { isFullscreen, isInPageFullscreen, toggleFullscreen } = useHeroFullscreen(containerRef);
 
   const sizeIframe = useCallback(() => {
     const container = containerRef.current;
     const iframe = iframeRef.current;
     if (!container || !iframe) return;
 
-    const { width, height } = container.getBoundingClientRect();
+    const { clientWidth: width, clientHeight: height } = container;
     let coverW = width;
     let coverH = width / ASPECT_RATIO;
     if (coverH < height) {
@@ -146,18 +147,19 @@ const CinematicHero = ({
 
   useEffect(() => {
     const orientation = typeof screen !== 'undefined' ? screen.orientation : undefined;
-    const onOrientationChange = () => {
-      if (document.fullscreenElement === containerRef.current) sizeIframe();
-    };
     window.addEventListener('resize', sizeIframe);
     document.addEventListener('fullscreenchange', sizeIframe);
-    orientation?.addEventListener?.('change', onOrientationChange);
+    orientation?.addEventListener?.('change', sizeIframe);
     return () => {
       window.removeEventListener('resize', sizeIframe);
       document.removeEventListener('fullscreenchange', sizeIframe);
-      orientation?.removeEventListener?.('change', onOrientationChange);
+      orientation?.removeEventListener?.('change', sizeIframe);
     };
   }, [sizeIframe]);
+
+  useEffect(() => {
+    sizeIframe();
+  }, [isFullscreen, sizeIframe]);
 
   const hasVideo = !!video;
 
@@ -327,6 +329,20 @@ const CinematicHero = ({
         bgcolor: '#000',
         fontFamily: BODY_FONT,
         '&:fullscreen': { height: '100%' },
+        ...(isInPageFullscreen && {
+          position: 'fixed',
+          inset: 0,
+          height: 'auto',
+          zIndex: (theme) => theme.zIndex.modal + 1,
+          [PORTRAIT_VIEWPORT]: {
+            inset: 'auto',
+            top: '50%',
+            left: '50%',
+            width: '100dvh',
+            height: '100vw',
+            transform: 'translate(-50%, -50%) rotate(90deg)',
+          },
+        }),
       }}
     >
       <Box ref={mountRef} sx={{ position: 'absolute', inset: 0 }} />

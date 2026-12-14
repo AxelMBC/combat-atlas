@@ -1,7 +1,7 @@
 import type { RefObject } from 'react';
 import type { LockableScreenOrientation, UseHeroFullscreenResult } from './CinematicHero.types';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 const getOrientation = (): LockableScreenOrientation | undefined =>
   typeof screen !== 'undefined'
@@ -24,14 +24,20 @@ const unlockOrientation = () => {
   }
 };
 
+const canRequestNativeFullscreen = (element: HTMLElement) =>
+  typeof element.requestFullscreen === 'function' && document.fullscreenEnabled !== false;
+
 export const useHeroFullscreen = (
   targetRef: RefObject<HTMLElement | null>,
 ): UseHeroFullscreenResult => {
-  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isNativeFullscreen, setIsNativeFullscreen] = useState(false);
+  const [isInPageFullscreen, setIsInPageFullscreen] = useState(false);
+  const isLeavingInPageRef = useRef(false);
+  const scrollYBeforeInPageRef = useRef(0);
 
   useEffect(() => {
     const sync = () => {
-      setIsFullscreen(
+      setIsNativeFullscreen(
         targetRef.current !== null && document.fullscreenElement === targetRef.current,
       );
       if (!document.fullscreenElement) unlockOrientation();
@@ -40,21 +46,50 @@ export const useHeroFullscreen = (
     return () => document.removeEventListener('fullscreenchange', sync);
   }, [targetRef]);
 
-  const toggleFullscreen = useCallback(() => {
-    try {
-      if (document.fullscreenElement) {
-        unlockOrientation();
-        document.exitFullscreen()?.catch(() => {});
-      } else {
-        targetRef.current
-          ?.requestFullscreen?.()
-          ?.then(lockLandscape)
-          .catch(() => {});
-      }
-    } catch {
-      setIsFullscreen(false);
-    }
-  }, [targetRef]);
+  useEffect(() => {
+    if (!isInPageFullscreen) return;
+    const { body } = document;
+    const overflowBeforeInPage = body.style.overflow;
+    body.style.overflow = 'hidden';
+    return () => {
+      body.style.overflow = overflowBeforeInPage;
+      if (!isLeavingInPageRef.current) return;
+      isLeavingInPageRef.current = false;
+      window.scrollTo(0, scrollYBeforeInPageRef.current);
+    };
+  }, [isInPageFullscreen]);
 
-  return { isFullscreen, toggleFullscreen };
+  const toggleFullscreen = useCallback(() => {
+    if (isInPageFullscreen) {
+      isLeavingInPageRef.current = true;
+      setIsInPageFullscreen(false);
+      return;
+    }
+    if (document.fullscreenElement) {
+      unlockOrientation();
+      document.exitFullscreen()?.catch(() => {});
+      return;
+    }
+    const element = targetRef.current;
+    if (!element) return;
+    const enterInPage = () => {
+      scrollYBeforeInPageRef.current = window.scrollY;
+      setIsInPageFullscreen(true);
+    };
+    if (!canRequestNativeFullscreen(element)) {
+      enterInPage();
+      return;
+    }
+    try {
+      element.requestFullscreen()?.then(lockLandscape, enterInPage);
+    } catch {
+      enterInPage();
+    }
+  }, [targetRef, isInPageFullscreen]);
+
+  return {
+    isFullscreen: isNativeFullscreen || isInPageFullscreen,
+    isInPageFullscreen,
+    toggleFullscreen,
+  };
 };

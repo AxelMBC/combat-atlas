@@ -10,9 +10,15 @@ const setFullscreenElement = (element: Element | null) => {
   });
 };
 
+const setScrollY = (scrollY: number) => {
+  Object.defineProperty(window, 'scrollY', { configurable: true, value: scrollY });
+};
+
 describe('useHeroFullscreen', () => {
   afterEach(() => {
     setFullscreenElement(null);
+    setScrollY(0);
+    document.body.style.overflow = '';
     vi.restoreAllMocks();
   });
 
@@ -74,15 +80,76 @@ describe('useHeroFullscreen', () => {
     expect(result.current.isFullscreen).toBe(false);
   });
 
-  it('does not throw when the fullscreen API is unavailable', () => {
+  it('enters in-page fullscreen and locks body scroll when the fullscreen API is unavailable', () => {
     const element = document.createElement('div');
     setFullscreenElement(null);
 
     const { result } = renderHook(() => useHeroFullscreen({ current: element }));
 
-    expect(() => {
-      act(() => result.current.toggleFullscreen());
-    }).not.toThrow();
+    act(() => result.current.toggleFullscreen());
+
+    expect(result.current.isFullscreen).toBe(true);
+    expect(result.current.isInPageFullscreen).toBe(true);
+    expect(document.body.style.overflow).toBe('hidden');
+  });
+
+  it('enters in-page fullscreen when the fullscreen request is rejected', async () => {
+    const element = document.createElement('div');
+    element.requestFullscreen = vi.fn().mockRejectedValue(new Error('denied'));
+
+    const { result } = renderHook(() => useHeroFullscreen({ current: element }));
+
+    await act(async () => result.current.toggleFullscreen());
+
+    expect(result.current.isFullscreen).toBe(true);
+    expect(result.current.isInPageFullscreen).toBe(true);
+  });
+
+  it('stays out of in-page fullscreen when the fullscreen request resolves', async () => {
+    const element = document.createElement('div');
+    element.requestFullscreen = vi.fn().mockResolvedValue(undefined);
+
+    const { result } = renderHook(() => useHeroFullscreen({ current: element }));
+
+    await act(async () => result.current.toggleFullscreen());
+
+    expect(result.current.isInPageFullscreen).toBe(false);
+    expect(document.body.style.overflow).toBe('');
+  });
+
+  it('leaves in-page fullscreen, restores body overflow and scrolls back to where the page was when toggled in', () => {
+    const element = document.createElement('div');
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    document.body.style.overflow = 'auto';
+    setScrollY(240);
+
+    const { result } = renderHook(() => useHeroFullscreen({ current: element }));
+
+    act(() => {
+      result.current.toggleFullscreen();
+      setScrollY(0);
+    });
+    act(() => result.current.toggleFullscreen());
+
+    expect(result.current.isFullscreen).toBe(false);
+    expect(result.current.isInPageFullscreen).toBe(false);
+    expect(document.body.style.overflow).toBe('auto');
+    expect(scrollTo).toHaveBeenCalledWith(0, 240);
+  });
+
+  it('restores body overflow without scrolling when unmounted in in-page fullscreen', () => {
+    const element = document.createElement('div');
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    document.body.style.overflow = 'auto';
+    setScrollY(240);
+
+    const { result, unmount } = renderHook(() => useHeroFullscreen({ current: element }));
+
+    act(() => result.current.toggleFullscreen());
+    unmount();
+
+    expect(document.body.style.overflow).toBe('auto');
+    expect(scrollTo).not.toHaveBeenCalled();
   });
 
   it('does not throw when the target ref is empty', () => {
